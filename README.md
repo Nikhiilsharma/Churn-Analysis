@@ -1,195 +1,238 @@
-<div align="center">IKEA Customer Analytics
-Retail Customer Segmentation · RFM Analysis · Churn & Revenue Insights
-<p>
-  <img src="https://img.shields.io/badge/SQL%20Server-Data%20Preparation-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white" alt="SQL Server" />
-  <img src="https://img.shields.io/badge/Python-Pandas-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python and Pandas" />
-  <img src="https://img.shields.io/badge/Power%20BI-Interactive%20Dashboard-F2C811?style=for-the-badge&logo=powerbi&logoColor=black" alt="Power BI" />
-  <img src="https://img.shields.io/badge/Jupyter-Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white" alt="Jupyter" />
-</p>Turning retail transaction data into customer-level insights.
-</div>Project at a glance
-This project builds a retail customer analytics workflow, starting with SQL-based data preparation and ending with an interactive Power BI report. Python is used to calculate Recency, Frequency, and Monetary (RFM) metrics, assign customer scores, and create customer segments that can be explored in the dashboard.
 
-The report is styled around IKEA's blue-and-yellow visual identity. This is an independent portfolio project; it is not affiliated with or endorsed by IKEA. The visual theme does not imply that the underlying transaction data is official IKEA data.
-Dashboard preview
-The Power BI report opens on a navigation page with two destinations: Business Overview and RFM Analysis. The home screen also introduces the key customer metrics used throughout the report.
-<p align="center">
-  <img src="images/home-page.png" alt="IKEA Customer Analytics Power BI home page" width="100%" />
-</p><p align="center"><em>Power BI home page — navigation to the business overview and RFM analysis.</em></p>Report navigation
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img src="images/business-overview-navigation.png" alt="Business Overview navigation tile" width="100%" />
-      <strong>Business Overview</strong><br />
-      <sub>Customer and revenue performance</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="images/rfm-analysis-navigation.png" alt="RFM Analysis navigation tile" width="100%" />
-      <strong>RFM Analysis</strong><br />
-      <sub>Customer behaviour and segmentation</sub>
-    </td>
-  </tr>
-</table>Screenshot note: The images above are genuine UI assets extracted from the supplied .pbix file. The Overview and RFM report pages are built from interactive Power BI visuals; the embedded page-background assets are layout canvases, not rendered screenshots. To add full-page screenshots of those two report pages, capture them in Power BI Desktop and save them as images/business-overview.png and images/rfm-analysis.png.
+<div align="center">
 
-Business problem
-Retail businesses need to understand more than how much they sell. They also need to know who their customers are, how recently they purchased, how often they return, and how much revenue they contribute.
+# 🛋️ Customer Churn & RFM Segmentation
 
-This project explores transaction-level data to support questions such as:
-- How are customer count and revenue changing over time?
-- Which customer segments contribute to the customer base and revenue?
-- How do customers differ in recency, purchase frequency, and monetary value?
-- Which customers are marked as churned in the prepared dataset?
-- How does customer value vary across segments and countries?
-The dashboard provides an interactive way to explore these questions using time, country, segment, and churn filters.
-Project objectives
-1. Consolidate and prepare retail transaction data for analysis.
-2. Explore customer, revenue, and transaction patterns using SQL.
-3. Clean and validate the data before customer-level analysis.
-4. Calculate RFM metrics and scores using Python and Pandas.
-5. Classify customers into meaningful RFM segments.
-6. Bring the analysis into Power BI and create an interactive report.
-Technology stack
-Tool	How it is used
-Microsoft SQL Server / SSMS	Data consolidation, exploration, and cleaning scripts
-Python	Customer-level RFM calculations and feature creation
-Pandas	Filtering, grouping, aggregation, quantile scoring, and merging
-Jupyter Notebook	Documenting and running the RFM workflow
-Microsoft Power BI	KPI cards, trends, segment comparisons, slicers, and report navigation
-Excel	Intermediate dataset exported for the Power BI report
+### *Understand customers. Drive revenue.*
 
+**From 1M+ messy retail transactions to a 3-page Power BI dashboard that shows who your best customers are, and who is quietly leaving.**
 
-End-to-end workflow
+<br>
+
+![SQL Server](https://img.shields.io/badge/SQL%20Server-T--SQL-0058A3?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)
+![Python](https://img.shields.io/badge/Python-Pandas-FFDA1A?style=for-the-badge&logo=python&logoColor=0058A3)
+![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-0058A3?style=for-the-badge&logo=powerbi&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-FFDA1A?style=for-the-badge&logo=jupyter&logoColor=0058A3)
+![Status](https://img.shields.io/badge/Status-Complete-2EA44F?style=for-the-badge)
+
+<br>
+
+<img src="images/home-page.png" alt="IKEA Customer Analytics dashboard home page" width="85%">
+
+</div>
+
+---
+
+## 📌 Table of Contents
+
+- [🎯 The Problem](#-the-problem)
+- [⚡ Results at a Glance](#-results-at-a-glance)
+- [🔍 Key Findings](#-key-findings)
+- [🖼️ Dashboard Tour](#️-dashboard-tour)
+- [🧩 Customer Segments](#-customer-segments)
+- [🛠️ How It Was Built](#️-how-it-was-built)
+- [🗂️ Repository Structure](#️-repository-structure)
+- [🚀 Run It Yourself](#-run-it-yourself)
+- [⚠️ Things to Know](#️-things-to-know)
+- [📚 What I Learned](#-what-i-learned)
+- [👨‍💻 Author](#-author)
+
+---
+
+## 🎯 The Problem
+
+A retailer with thousands of customers usually can't answer three simple questions:
+
+> 1. **Who are our most valuable customers?**
+> 2. **Who has stopped buying, and how much money does that put at risk?**
+> 3. **Where and when does our revenue come from?**
+
+This project answers them end to end: cleaning raw transaction data in **SQL Server**, scoring every customer with **RFM analysis in Python (Pandas)**, and presenting the results in an interactive **Power BI** report with slicers for month, quarter, year, country, segment and churn status.
+
+> **Note:** The IKEA name and colours are used for presentation only, as a themed portfolio project. This project is not affiliated with or endorsed by IKEA.
+
+---
+
+## ⚡ Results at a Glance
+
+<div align="center">
+
+| 👥 Customers | 💰 Revenue | 📉 Churned | 🏆 Champions' Revenue Share |
+|:---:|:---:|:---:|:---:|
+| **5,881** | **~$17.7M** | **50.9%** | **68%** from 22% of customers |
+
+</div>
+
+---
+
+## 🔍 Key Findings
+
+### 1. 🏆 A small group of Champions carries the business
+**1,293 Champions (22% of customers) generate $12.1M, about 68% of all revenue.** An average Champion is worth **$9,336**, roughly **21x** an average Lost customer ($435).
+
+### 2. 📉 Half the customer base has gone quiet
+**50.9% of customers** haven't purchased in the last 90 days. This includes **446 Loyal customers (32% of that segment)**, people who used to buy regularly and have stopped.
+
+### 3. 💸 $2.3M of revenue sits with lapsed customers
+**At Risk ($1.62M) and Lost ($0.66M) customers together account for about 13% of revenue.** At Risk customers (821 of them, ~$1,978 each) are the clearest win-back target.
+
+### 4. 🎄 Revenue is highly seasonal
+**September to December brings in about 47% of revenue**, peaking in **November at $2.32M**. Q4 ($6.5M) is nearly **2x** Q1 ($3.4M).
+
+### 5. 🇬🇧 The UK dominates
+The **United Kingdom has 5,353 customers (91%) and about $14.7M (83%) of revenue**. Smaller markets like the Netherlands (22 customers) show very high spend per customer, a possible area to grow.
+
+---
+
+## 🖼️ Dashboard Tour
+
+### 📊 Business Overview: Revenue view
+Revenue by segment, month, quarter and year, with KPI cards and a toggle between **Revenue** and **Customer** views.
+
+<div align="center">
+<img src="images/business-overview-revenue.png" alt="Business Overview dashboard, revenue view" width="90%">
+</div>
+
+<br>
+
+### 👥 Business Overview: Customer view
+How many customers sit in each segment, and how many of them have churned.
+
+<div align="center">
+<img src="images/business-overview-customers.png" alt="Business Overview dashboard, customer view" width="90%">
+</div>
+
+<br>
+
+### 🎯 RFM Analysis: Segment deep dive
+Segment summary with average Recency, Frequency and Monetary scores, plus average customer value per segment.
+
+<div align="center">
+<img src="images/rfm-segments.png" alt="RFM Analysis dashboard, segment view" width="90%">
+</div>
+
+<br>
+
+### 🌍 RFM Analysis: Country performance
+Country-wise customers, revenue and RFM scores, with a colour-coded heatmap.
+
+<div align="center">
+<img src="images/rfm-countries.png" alt="RFM Analysis dashboard, country view" width="90%">
+</div>
+
+---
+
+## 🧩 Customer Segments
+
+Every customer is scored 1 to 5 on **Recency** (how recently they bought), **Frequency** (how often) and **Monetary** (how much) using quintiles, then grouped into six segments.
+
+| Segment | Customers | % of Customers | Revenue | % of Revenue | Avg Customer Value | Avg R | Avg F | Avg M |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 🏆 **Champions** | 1,293 | 22.0% | $12,071,190 | 68.3% | $9,336 | 4.71 | 4.88 | 4.84 |
+| 💙 **Loyal** | 1,414 | 24.0% | $2,728,079 | 15.4% | $1,929 | 3.48 | 4.00 | 3.90 |
+| ⚠️ **At Risk** | 821 | 14.0% | $1,624,190 | 9.2% | $1,978 | 1.72 | 3.93 | 3.87 |
+| 💤 **Lost** | 1,524 | 25.9% | $663,485 | 3.8% | $435 | 1.46 | 1.56 | 2.12 |
+| 🌱 **New** | 442 | 7.5% | $393,028 | 2.2% | $889 | 4.43 | 1.78 | 2.47 |
+| 👀 **Needs Attention** | 387 | 6.6% | $205,454 | 1.2% | $531 | 3.00 | 1.60 | 2.55 |
+
+**How to read it:** *At Risk* customers have low Recency (1.72) but high Frequency and Monetary scores. They used to buy often and spend well, then stopped. *New* customers bought recently (4.43) but only a few times (1.78), so they're the group to convert into repeat buyers.
+
+---
+
+## 🛠️ How It Was Built
+
 ```mermaid
-flowchart TD
-    A[Retail transaction source data] --> B[SQL Server]
-    B --> C[Consolidation]
-    C --> D[Exploration and data cleaning]
-    D --> E[Cleaned transaction data]
-    E --> F[Python and Pandas]
-    F --> G[RFM calculation and scoring]
-    G --> H[Customer segments and churn flag]
-    H --> I[Export dashboard dataset]
-    I --> J[Power BI]
-    J --> K[Business Overview]
-    J --> L[RFM Analysis]
+flowchart LR
+    A[📄 Raw retail transactions<br/>2 years of data] --> B[🗄️ SQL Server<br/>consolidate + clean]
+    B --> C[🐍 Python / Pandas<br/>RFM features + scoring]
+    C --> D[🧩 6 customer segments<br/>+ 90-day churn flag]
+    D --> E[📊 Power BI<br/>3-page interactive report]
 ```
-1. SQL data preparation
-The SQL scripts organise the transaction data before the Python analysis:
-- Consolidation: bring the source data together into a consistent dataset.
-- Exploration: inspect the available data and understand its structure and measures.
-- Cleaning: prepare a usable transaction-level dataset for downstream analysis.
-2. Python and RFM analysis
-The notebook prepares customer-level features and creates the RFM scores used by the dashboard.
 
-The documented workflow includes:
-- Removing rows without a Customer_ID and excluding transactions where Quantity is not positive.
-- Calculating transaction revenue as Quantity × Price.
-- Grouping transactions by customer to calculate Recency, Frequency, and Monetary metrics.
-- Using 10 December 2011 as the RFM snapshot date in the notebook.
-- Assigning R, F, and M scores using pandas.qcut quantile bins. Recency scoring is reversed (lower recency is better), while Frequency and Monetary scores increase with the metric.
-- Combining the scores into customer segments and adding the resulting customer attributes back to the transaction-level data for reporting.
-3. Customer segments
-The notebook uses the following segment labels:
-Segment	Business interpretation
-Champions	Customers with strong overall RFM characteristics
-Loyal	Customers demonstrating repeat-purchase behaviour
-At Risk	Previously active customers whose recency warrants attention
-New	Recently acquired or newly active customers
-Needs Attention	Customers who may benefit from further engagement
+### 1️⃣ Data cleaning in SQL Server
+- Combined two years of transactions into one table with `UNION ALL`
+- Standardised mixed date formats using `TRY_CONVERT`
+- Removed duplicate rows using `ROW_NUMBER()`
+- Result: about **1.05M clean transaction records**
 
+### 2️⃣ RFM feature engineering in Python
+- Excluded rows with missing customer IDs and non-positive quantities, leaving **800K+ customer-linked transactions**
+- Calculated customer-level **Recency, Frequency and Monetary** values with Pandas
+- Scored each metric from 1 to 5 using quintiles (`pd.qcut`)
+- Assigned **six segments**: Champions, Loyal, At Risk, New, Needs Attention, Lost
+- Flagged **churn** as no purchase in the 90 days before the snapshot date (**2011-12-10**)
 
-These are the project's segment labels. The exact score combinations and thresholds are defined by the notebook's segmentation logic and should be reviewed there before reusing the classification in another business context.
+### 3️⃣ Dashboard in Power BI
+- **3 pages:** Home (navigation + metrics glossary), Business Overview, RFM Analysis
+- **KPI cards:** Total Customers, Total Revenue, Churned %, Avg Customer Value
+- **Slicers:** Month, Quarter, Year, Country, Segment, IsChurned
+- **Toggles:** Revenue vs. Customer view, Segment vs. Country view
 
-The prepared report data also contains an IsChurned field. Treat this as the project's churn classification; check the notebook for the exact rule or threshold used before interpreting it as a universal churn definition.
-Power BI report pages
-The .pbix file contains three report pages: Home, Overview, and RFM Analysis.
-Home
-- Landing page for the report.
-- Navigation tiles for Business Overview and RFM Analysis.
-- A small glossary introducing Churned %, Recency, Frequency, Monetary, and Customer Value.
-Overview — business performance
-The Overview page brings customer and revenue performance together. The report structure includes:
-- KPI cards for Total Customers, Total Revenue, Churned %, and Avg Customer Value.
-- Customer-count trends by month, quarter, and year.
-- Revenue trends by month, quarter, and year.
-- Customer and revenue comparisons across RFM segments.
-- Segment-level churn comparison.
-- Filters for dimensions such as time period, country, segment, and churn status.
-RFM Analysis — customer behaviour
-The RFM page focuses on the quality and value of the customer base. Its report visuals include:
-- Customer and churn-rate trends over time.
-- Customer and revenue comparisons across segments.
-- Segment- and country-level customer-value comparisons.
-- Summary tables containing customer count, revenue, and RFM score information, including average Recency, Frequency, and Monetary scores.
-- Filters to explore the analysis by time, country, segment, and churn status.
-The report's home-page navigation tiles are intended to make the two analysis areas easy to access.
-Repository structure
-The recovered project contains the following core files. Keep the folder names and file names consistent with the notebook and SQL scripts when setting up the project locally.
-IKEA-Customer-Analytics/
-│
-├── 01_Data_Consolidation.sql
-├── 02_Data_exploration.sql
-├── 03_Data_cleaning.sql
-│
-├── IKEA RFM Segmentation.ipynb
-├── dashboard.pbix
-│
-├── images/
-│   ├── home-page.png
-│   ├── business-overview-navigation.png
-│   └── rfm-analysis-navigation.png
-│
-├── Retail cleaned.csv             # local data file; keep out of Git if oversized
-├── EcommerceDashboardData.xlsx   # generated dataset; keep out of Git if oversized
-└── README.md
-The two data files are shown to explain the local workflow. For the GitHub version, it is recommended to keep large data files outside the repository and document how to obtain or generate them. The notebook exports the prepared dataset used by Power BI.
-Run the project locally
-Prerequisites
-- Microsoft SQL Server and SQL Server Management Studio (SSMS)
-- Python with Pandas
-- Jupyter Notebook or Jupyter support in VS Code
-- Microsoft Power BI Desktop
-- The transaction dataset used by the SQL scripts and notebook
-Step 1 — Prepare the data in SQL Server
-1. Place the source transaction data in your local working directory.
-2. Open the SQL scripts in SSMS.
-3. Update any database names, table names, or file paths if your local setup differs.
-4. Run the scripts in the intended order: consolidation, exploration, then cleaning.
-5. Confirm that the cleaned transaction data is available for the notebook.
-Step 2 — Run the RFM notebook
-1. Open IKEA RFM Segmentation.ipynb in Jupyter or VS Code.
-2. Make sure the notebook's input path points to your local cleaned transaction file.
-3. Run the notebook cells in order.
-4. Review the RFM metrics, scores, and segment assignments.
-5. Generate the prepared dashboard dataset (EcommerceDashboardData.xlsx).
-Step 3 — Open the Power BI report
-1. Open dashboard.pbix in Power BI Desktop.
-2. If Power BI requests a data source, point it to the locally generated dashboard dataset.
-3. Refresh the report if required.
-4. Use the Home page to navigate to Overview or RFM Analysis.
-5. Apply the available slicers to explore customer and revenue patterns.
-Note: Exact local file paths and SQL Server connection settings vary by machine. Update the input paths and data-source settings to match your environment.
+---
 
-Data and GitHub considerations
-The cleaned CSV and exported Excel workbook can be large. To avoid GitHub push rejections and keep the repository lightweight, exclude those local data files from version control unless you have a suitable external hosting arrangement.
+## 🗂️ Repository Structure
 
-Add the following entries to .gitignore at the repository root:
-Retail cleaned.csv
-EcommerceDashboardData.xlsx
-Keep the notebook, SQL scripts, Power BI report, README, and screenshot assets in the repository. Do not commit private or restricted customer data. If the dataset is publicly available, add its original source and licence here before publishing the project.
-Key takeaways
-This project demonstrates an end-to-end analytics workflow rather than a dashboard alone:
-- SQL-based preparation and exploratory analysis.
-- Python/Pandas data transformation and customer-level feature engineering.
-- Quantile-based RFM scoring and customer segmentation.
-- Power BI report design with KPIs, trend analysis, segment comparisons, and interactive filtering.
-- Translation of transaction-level data into customer-focused business analysis.
-Possible future improvements
-- Add fully rendered screenshots of the Overview and RFM Analysis pages.
-- Document the exact IsChurned business rule and segment score boundaries in the notebook and README.
-- Add a reproducible requirements.txt and a small, safe sample dataset if redistribution is permitted.
-- Add a short findings section with verified observations from the report rather than assumed business conclusions.
-- Add a data dictionary for the input and derived columns.
-<div align="center">Built as a hands-on data analytics portfolio project.
+```
+Churn-Analysis/
+├── 📁 sql/            # SQL Server scripts: consolidation and cleaning
+├── 📁 notebook/       # Jupyter notebook: RFM scoring, segments, churn flag
+├── 📁 dashboard/      # Power BI report (.pbix)
+├── 📁 images/         # Dashboard screenshots used in this README
+└── 📄 README.md
+```
 
-SQL · Python · Pandas · Power BI
+---
+
+## 🚀 Run It Yourself
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Nikhiilsharma/Churn-Analysis.git
+   ```
+2. **Clean the data:** run the scripts in `sql/` in order using SQL Server Management Studio (SSMS).
+3. **Score customers:** open the notebook in `notebook/` with Jupyter and run all cells.
+   ```bash
+   pip install pandas numpy jupyter
+   ```
+4. **Explore the dashboard:** open the `.pbix` file in `dashboard/` with Power BI Desktop.
+
+> The raw transaction data is not included in this repository. You will need to download the public dataset separately and load it into SQL Server before running the scripts.
+
+---
+
+## ⚠️ Things to Know
+
+A few honest notes on how to read the numbers:
+
+- **Churn is a snapshot, not a prediction.** A customer is "churned" if they haven't bought in the 90 days before 2011-12-10. This is a rule-based label, not a machine-learning forecast.
+- **Recent buyers can't be churned by definition.** Churn percentages that fall over time on the dashboard partly reflect this, so they are not evidence that retention improved.
+- **At Risk and Lost customers are all flagged churned** (821 of 821 and 1,524 of 1,524). *At Risk* here means "stopped buying but used to spend well".
+- **Findings describe the data, not causes.** The dashboard shows *what* happened (for example the Q4 spike), not *why*.
+- **Small markets can distort averages.** Countries with very few customers (for example EIRE or the Netherlands) can show a very high average customer value from a handful of buyers.
+
+---
+
+## 📚 What I Learned
+
+- Cleaning large, messy transaction data with **T-SQL** (`UNION ALL`, `TRY_CONVERT`, `ROW_NUMBER()`)
+- Turning raw transactions into customer-level features with **Pandas**
+- Building and interpreting **RFM segments**, and why definitions like "churn" need careful reading
+- Designing an **interactive, multi-page Power BI report** with slicers, toggles and KPI cards
+- Writing findings as business takeaways, not just charts
+
+---
+
+## 👨‍💻 Author
+
+<div align="center">
+
+**Nikhil Sharma**
+*Aspiring Data Analyst / Data Engineer | SQL · Python · Pandas · Power BI*
+
+[![GitHub](https://img.shields.io/badge/GitHub-Nikhiilsharma-181717?style=for-the-badge&logo=github)](https://github.com/Nikhiilsharma)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Nikhil%20Sharma-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/nikhil-sharma-5791b7371/)
+[![Email](https://img.shields.io/badge/Email-nikhilksharma14%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nikhilksharma14@gmail.com)
+
+⭐ *If you found this project useful, consider giving it a star!*
+
 </div>
